@@ -1,0 +1,557 @@
+\documentclass[11pt]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,pdftitle={Hausdorff dimension of the critical almost Mathieu spectrum and the irrationality exponent},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\HM}{\mathcal{H}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+
+\title{Hausdorf\/f dimension of the critical almost Mathieu spectrum and the irrationality exponent}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\pdflinkmargin=0pt
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Sigma_\alpha$ be the spectrum of the critical almost Mathieu operator with irrational frequency $\alpha$. We prove that the Hausdorff dimension of $\Sigma_\alpha$ is at most $1/\mu(\alpha)$, where $\mu(\alpha)$ is the irrationality exponent of $\alpha$, and that its $1/2$-dimensional Hausdorff measure vanishes when the partial quotients of $\alpha$ are unbounded, hence for Lebesgue almost every $\alpha$. Jitomirskaya and Krasovsky had shown that the dimension never exceeds $1/2$, and Becker, Jitomirskaya and Krasovsky that the $1/2$-measure is finite. Avila, Last, Shamis and Zhou had shown that the dimension is zero when $q_{n+1}$ grows exponentially in $q_n$ along a subsequence, $q_n$ being the denominators of the convergents. The proof starts from the singular Jacobi representation of Jitomirskaya and Krasovsky and a commutator identity of Becker, Jitomirskaya and Krasovsky. It then compares blocks of lengths $q_{n+1}$ and $q_n$: outside $q_n$ short intervals, long-block eigenvectors are exponentially small at both ends.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 47B36, 28A78, 81Q10, 11K50.
+
+\noindent\textit{Keywords.} Almost Mathieu operator, critical coupling, Hausdorff dimension, irrationality exponent, continued fractions, Jacobi matrices.
+
+\section{Introduction}\label{sec:intro}
+\leavevmode\phantomsection\label{nt:alpha}%
+For an irrational number $\alpha$ and a phase $\theta\in\R$ the critical almost Mathieu operator acts on $\ell^2(\Z)$ by
+\begin{equation}\label{eq:amo}
+(H_{\alpha,\theta}u)_k=u_{k+1}+u_{k-1}+2\cos\bigl(2\pi(\theta+k\alpha)\bigr)u_k .
+\end{equation}
+\leavevmode\phantomsection\label{nt:Sigma}Its spectrum does not depend on $\theta$; we denote it by $\Sigma_\alpha$. It has Lebesgue measure zero for every irrational $\alpha$: Last \cite{Las94} proved this when $\alpha$ has unbounded partial quotients, and Avila and Krikorian \cite{AK06} completed the remaining case; see also \cite[Theorem 1.2]{JK19}. \Cref{fig:butterfly} shows the spectra for rational frequencies. The question of its fractal dimension has a long history, with numerical and heuristic work such as that of Wilkinson and Austin \cite{WA94} indicating that it depends on the arithmetic of $\alpha$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_butterfly.pdf}
+\caption{Observed in double precision. For each $p/q\in(0,1)$ in lowest terms with $q\le40$, a horizontal line of height $p/q$ marks the union over all phases of the spectra of the periodic operators with frequency $p/q$.}
+\label{fig:butterfly}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:haus}We write $\dimh$ for the Hausdorff dimension and $\HM^t$ for the $t$-dimensional Hausdorff measure, and $\norm{x}$ for the distance from $x\in\R$ to the nearest integer. \leavevmode\phantomsection\label{nt:an}Let $\alpha=[a_0;a_1,a_2,\dots]$ be the continued fraction expansion of $\alpha$, with partial quotients $a_n$, let $p_n/q_n$ be its convergents and put $d_n=\norm{q_n\alpha}$. The \emph{irrationality exponent} of $\alpha$ is
+\begin{equation}\label{eq:mu}
+\mu(\alpha)=1+\limsup_{n\to\infty}\frac{\log q_{n+1}}{\log q_n}\in[2,\infty],
+\end{equation}
+and we use the convention $1/\infty=0$. Throughout, $\log$ is the natural logarithm.
+
+\begin{theorem}\label{thm:main}
+Let $\alpha$ be irrational.
+\begin{enumerate}
+\item[\textup{(a)}] $\dimh\Sigma_\alpha\le 1/\mu(\alpha)$. In particular $\dimh\Sigma_\alpha=0$ for every Liouville number $\alpha$.
+\item[\textup{(b)}] If $\limsup_{n\to\infty}a_n=\infty$, then $\HM^{1/2}(\Sigma_\alpha)=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:ae}
+For Lebesgue almost every $\alpha$ one has $\HM^{1/2}(\Sigma_\alpha)=0$.
+\end{corollary}
+
+\begin{proof}
+The irrational numbers whose partial quotients are bounded form a set of Lebesgue measure zero \cite[Chapter III]{Khi64}. For every other irrational $\alpha$, \cref{thm:main}(b) applies.
+\end{proof}
+
+Both parts of \cref{thm:main} follow from a covering statement at a single scale.
+
+\begin{proposition}\label{prop:cover}
+\leavevmode\phantomsection\label{nt:ad}Let $n\ge2$ with $q_n\ge2$, let $a=a_{n+1}\ge3$ and $d=d_n$, and let $m$ be an integer with $1\le m\le a-2$. Then $\Sigma_\alpha$ is covered by
+\begin{enumerate}
+\item[\textup{(i)}] at most $q_n$ intervals of total length at most $800(m+2)d$, together with
+\item[\textup{(ii)}] at most $q_{n+1}+q_n$ intervals of total length at most $300\cdot15^{-m/2}d$.
+\end{enumerate}
+\end{proposition}
+
+The constants are far from optimal.
+
+\subsection*{Earlier results}
+\leavevmode\phantomsection\label{nt:Last}Last \cite{Las94} proved $\dimh\Sigma_\alpha\le1/2$ when $\abs{\alpha-p/q}<Cq^{-4}$ holds for some constant $C$ and infinitely many rationals $p/q$. In 2019 Jitomirskaya and Krasovsky \cite[Theorem 1.1]{JK19} proved $\dimh\Sigma_\alpha\le1/2$ for every irrational $\alpha$. The argument of one section of \cite{JK19} had a gap, and a revised version with Becker \cite[Theorem 1.1]{BJK26a} obtains the same bound with that argument replaced. Becker, Jitomirskaya and Krasovsky also showed that $\HM^{1/2}(\Sigma_\alpha)<\infty$ and that the lower box dimension of $\Sigma_\alpha$ is at most $1/2$, for every irrational $\alpha$ \cite[Theorem 1.1]{BJK26b}, in a paper which treats the whole zero-measure regime of the extended Harper model. Since $\mu(\alpha)\ge2$, \cref{thm:main}(a) contains the bound $1/2$, and \cref{thm:main}(b) replaces finiteness by vanishing for frequencies with unbounded partial quotients.
+
+In the direction of small dimension, Last and Shamis \cite{LS16} showed that $\dimh\Sigma_\alpha=0$ for a dense $G_\delta$ set of $\alpha$, and Avila, Last, Shamis and Zhou \cite[Theorem 1(1)]{ALSZ24} that this holds whenever
+\begin{equation}\label{eq:beta}
+\beta(\alpha)=\limsup_{n\to\infty}\frac{\log q_{n+1}}{q_n}>0;
+\end{equation}
+\leavevmode\phantomsection\label{nt:gauge}in fact $\Sigma_\alpha$ then has zero Hausdorff measure for the gauge functions $\abs{\log s}^{-t}$, $t>2$. So for $\beta(\alpha)>0$ both parts of \cref{thm:main} are contained in their much stronger theorem. Helffer, Liu, Qu and Zhou \cite[Proposition 5.4]{HLQZ25} proved the following. Fix an integer $\hat m\ge1$ and $\hat M\ge2$. For every $\epsilon>0$ there is $L=L(\epsilon,\hat m,\hat M)$ such that $\dimh\Sigma_\alpha\le\epsilon$ whenever $q_{\hat m}$ is odd, $a_n\le\hat M$ for $1\le n\le\hat m$, and $a_n\ge L$ for all $n>\hat m$. For the frequencies covered by this with $\epsilon<1/2$ the conclusion of \cref{thm:main}(b) follows, and it applies also to frequencies with bounded partial quotients, about which \cref{thm:main} says nothing beyond the bound $1/2$. In summary, \cref{thm:main} gives new information when $\beta(\alpha)=0$. This concerns the bound in (a) when $\mu(\alpha)>2$, unless the result just quoted gives a smaller one. It concerns the vanishing in (b) when the partial quotients are unbounded and $\alpha$ is not among the frequencies to which that result applies with $\epsilon<1/2$. The latter case includes Lebesgue almost every $\alpha$. We know of no earlier proof of $\HM^{1/2}(\Sigma_\alpha)=0$ for almost every $\alpha$.
+
+\leavevmode\phantomsection\label{nt:qw}From below, \cite{HLQZ19} produced a set of frequencies of positive dimension with $\beta(\alpha)=0$ and $\dimh\Sigma_\alpha>0$, and Qu and Wang \cite[Theorem 1.1]{QW26} proved that $\dimh\Sigma_\alpha\ge c$ for an absolute constant $c>0$ and almost every $\alpha$. Box and packing dimensions behave differently: the packing and upper box dimensions equal $1$ when $\beta(\alpha)>0$ \cite[Corollary 4]{JZ22}, and for every irrational $\alpha$ the packing and upper box dimensions are at most $1-1/\mu(\alpha)$ \cite[Theorem 1.2]{BJK26b}. Thus \cref{thm:main}(a) has no counterpart for upper box or packing dimension. \Cref{fig:bounds} compares these upper bounds. For a related model of graphene in a magnetic field, Becker, Han and Jitomirskaya \cite{BHJ19} bounded the dimension by $1/2$ for generic flux. Li and You \cite{LY26} use the same Jacobi representation and a comparison across continued fraction scales to determine a transport exponent of $H_{\alpha,\theta}$, a different quantity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_bounds.pdf}
+\caption{Proved upper bounds as functions of $\mu=\mu(\alpha)$. Solid: \cref{thm:main}(a). Dashed: the bound $1/2$ of \cite{JK19}. Dash-dotted: the bound $1-1/\mu$ of \cite{BJK26b}, which concerns the packing and upper box dimensions. Smaller bounds known for particular frequencies are not shown, and the figure says nothing about whether any of the bounds is attained.}
+\label{fig:bounds}
+\end{figure}
+
+\subsection*{Method}
+The representation of \cite{JK19} replaces $H_{\alpha,\theta}$ by a Jacobi matrix whose off-diagonal entries $2\sin(\pi k\alpha)$ come close to zero at the returns of $k\alpha$ to a small arc. Cutting there leaves blocks of lengths $q_n$ and $q_{n+1}$, and the eigenvalues of each block vary little with the block's phase, by a commutator identity from \cite{BJK26a}. This yields covers with $q_n+q_{n+1}$ intervals of total length of order $d_n$, which gives the exponent $1/2$. When $a_{n+1}$ is large, a block of length $q_{n+1}$ consists of about $a_{n+1}$ nearly identical copies of a block of length $q_n$, joined by small bonds. Around the spectra of the short blocks we take $q_n$ windows of total length of order $md_n$. An eigenvector of a long block with energy outside the windows decays by a fixed factor each time one passes through a short block on the way to an end. Its eigenvalue therefore hardly moves, and the $q_{n+1}+q_n$ remaining intervals have total length of order $15^{-m/2}d_n$. Taking $m$ of order $\log a_{n+1}$ or $\log q_{n+1}$ gives the theorem.
+
+\section{Continued fractions and the sine representation}\label{sec:prelim}
+
+We use the following standard facts for $n\ge2$ \cite{Khi64}. \leavevmode\phantomsection\label{nt:thn}Put $\theta_n=q_n\alpha-p_n$, so $\abs{\theta_n}=d_n$. Consecutive $\theta_n$ have opposite signs, $q_{n+1}=a_{n+1}q_n+q_{n-1}$, $d_{n-1}=a_{n+1}d_n+d_{n+1}$,
+\begin{equation}\label{eq:cf}
+\frac1{q_n+q_{n+1}}<d_n<\frac1{q_{n+1}},\qquad q_{n+1}d_n+q_nd_{n+1}=1,
+\end{equation}
+and $\norm{k\alpha}\ge d_n$ for $1\le k<q_{n+1}$.
+
+\begin{lemma}\label{lem:return}
+Let $J$ be a half-open arc of $\R/\Z$ of length $d_n+d_{n+1}$. For every $x\in J$ the least $k\ge1$ with $x+k\alpha\in J$ equals $q_n$ or $q_{n+1}$.
+\end{lemma}
+
+\begin{proof}
+Return times are unchanged when the arc is translated, so take $J=[-d_n,d_{n+1})$ if $\theta_n>0$ and $J=[-d_{n+1},d_n)$ if $\theta_n<0$. In the first case $x+\theta_n\in J$ for $x\in[-d_n,d_{n+1}-d_n)$, and $x+\theta_{n+1}\in J$ for $x\in[d_{n+1}-d_n,d_{n+1})$; the second case is symmetric. \leavevmode\phantomsection\label{nt:phi}Hence there is a function $\varphi$ on $J$, equal to $q_n$ on a half-open arc of length $d_{n+1}$ and to $q_{n+1}$ on the complementary half-open arc of length $d_n$, such that the first return time is at most $\varphi$. By \eqref{eq:cf}, $\int_J\varphi=1$, and by Kac's formula \cite{Kac47} the integral of the first return time over $J$ is also $1$. So the two functions agree almost everywhere. Both are step functions continuous from the right, hence they agree everywhere.
+\end{proof}
+
+\Cref{fig:returns} shows an example.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_returns.pdf}
+\caption{Observed in double precision; an illustration of \cref{lem:return}. The first return time to $J$ as a function of the starting point, at $2000$ points of $J$, for $\alpha=[0;3,2,4,1,1,\dots]$, $n=2$. The values are $q_n=7$ and $q_{n+1}=31$, on two arcs of lengths $d_{n+1}$ and $d_n$.}
+\label{fig:returns}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:bk}For $x\in\R$ put $b_k(x)=2\sin\bigl(\pi(x+k\alpha)\bigr)$ and let $H_x$ be the Jacobi operator on $\ell^2(\Z)$,
+\begin{equation}\label{eq:Hx}
+(H_xu)_k=b_{k+1}(x)u_{k+1}+b_k(x)u_{k-1}.
+\end{equation}
+Thus $b_k(x)$ is the bond between the sites $k-1$ and $k$. The next lemma is the representation of \cite[Theorem 3.1]{JK19}, in the form used below.
+
+\begin{lemma}\label{lem:rep}
+For every $x$ the spectrum of $H_x$ is $\Sigma_\alpha$. \leavevmode\phantomsection\label{nt:A}Consequently $\Sigma_\alpha$ is the spectrum of the Jacobi matrix $A$ on $\ell^2(\{0,1,2,\dots\})$ with zero diagonal and bond $b_k=2\sin(\pi k\alpha)$ between the sites $k-1$ and $k$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:UV}Let $\omega_k=e^{i\pi(x+k\alpha)}$ and define unitaries by $(Uu)_k=-i\omega_{k+1}u_{k+1}$ and $(Vu)_k=i\overline{\omega_{k+1}}u_{k+1}$. A direct computation gives $H_x=U+U^*+V+V^*$ and $UV=e^{-2\pi i\alpha}VU$. If $U'$ is multiplication by $e^{2\pi i(\theta+k\alpha)}$ and $V'$ is the shift $(V'u)_k=u_{k+1}$, then $H_{\alpha,\theta}=U'+U'^*+V'+V'^*$ and $U'V'=e^{-2\pi i\alpha}V'U'$. The $C^*$-algebra generated by two unitaries with this commutation relation and $\alpha$ irrational is simple and universal \cite[Chapter VI]{Dav96}, so the two operators have the same spectrum.
+
+Now let $x=0$. Then $b_0=0$, and $H_0$ is the direct sum of its restrictions to the sites $k\ge0$ and $k\le-1$. Since $b_{-k}=-b_k$, the reflection $k\mapsto-1-k$ followed by multiplication by $(-1)^k$ carries the second restriction to the first, which is $A$.
+\end{proof}
+
+\section{Blocks and a covering lemma}\label{sec:blocks}
+\leavevmode\phantomsection\label{nt:arc}%
+From here to the end of \cref{sec:proofs} we fix $n\ge2$ with $q_n\ge2$, write $d=d_n$, and put
+\begin{equation}\label{eq:rho}
+\rho=\tfrac12(d_n+d_{n+1})<d,\qquad I=[-\rho,\rho)\subset\R/\Z,\qquad\varepsilon=2\pi d.
+\end{equation}
+Cut $A$ at all bonds $b_k$, $k\ge1$, with $k\alpha\in I$. \leavevmode\phantomsection\label{nt:N}By \cref{lem:return}, applied to $J=I$ and starting from $0\in I$, this leaves blocks of $N$ consecutive sites with $N\in\{q_n,q_{n+1}\}$. \leavevmode\phantomsection\label{nt:y}Consider a block whose first site is $k_0$, and write $k_0\alpha=y+M$ with $M\in\Z$ and $\abs y\le\rho$. Its inner bonds are $2\sin(\pi(k_0+i)\alpha)=(-1)^M2\sin(\pi(y+i\alpha))$, $1\le i<N$. Conjugating by the diagonal matrix with entries $(-1)^i$ removes the sign, so the block is unitarily equivalent, without change of the moduli $\abs{u_i}$, to the symmetric tridiagonal $N\times N$ matrix
+\begin{equation}\label{eq:BN}
+B_N(y),\quad\text{with zero diagonal and bonds } b_i(y)=2\sin\bigl(\pi(y+i\alpha)\bigr),\ 1\le i\le N-1 .
+\end{equation}
+Sites of a block are numbered $0,\dots,N-1$. Each bond that was cut has modulus at most $2\pi\rho\le\varepsilon$. \Cref{fig:bonds} shows where the cuts fall in an example.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_bonds.pdf}
+\caption{The moduli of the bonds $b_k$, $1\le k\le240$, for $\alpha=[0;3,2,10,1,1,\dots]$ and $n=2$, so that $q_n=7$ and $q_{n+1}=73$. Black dots: the bonds which are cut, those with $k\alpha\in I$. Dashed line: $2\pi\rho$, which bounds them. The blocks between consecutive cuts have $7$ or $73$ sites.}
+\label{fig:bonds}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:P}Let $P$ be the orthogonal projection onto the two end sites of a block, let $s\in\R$, and let $\lambda_j(y,s)$, $1\le j\le N$, be the eigenvalues of $B_N(y)+sP$ in increasing order. They are nondecreasing in $s$. \leavevmode\phantomsection\label{nt:IjN}Define
+\begin{equation}\label{eq:IjN}
+I^N_j=\Bigl[\min_{\abs y\le\rho}\lambda_j(y,-\varepsilon),\ \max_{\abs y\le\rho}\lambda_j(y,\varepsilon)\Bigr].
+\end{equation}
+
+\begin{lemma}\label{lem:cover}
+$\Sigma_\alpha$ is contained in the union of the intervals $I^N_j$, $N\in\{q_n,q_{n+1}\}$, $1\le j\le N$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Pall}Write $A=D+R$, where $D$ is the direct sum of the blocks and $R$ consists of the cut bonds, and let $P$ now denote the projection onto all end sites of all blocks. As $N\ge2$, every site meets at most one cut bond, so $\abs{\ip{Ru}{u}}\le\varepsilon\ip{Pu}{u}$, that is $D-\varepsilon P\le A\le D+\varepsilon P$. \leavevmode\phantomsection\label{nt:E}Suppose that $E$ has distance $\delta>0$ from all the intervals \eqref{eq:IjN}. Take a block, with phase $y$, and let $r$ be the number of $j$ with $\lambda_j(y,\varepsilon)<E$. For $j\le r$ the number $E$ lies above $I^N_j$, so $\lambda_j(y,\varepsilon)\le E-\delta$. For $j>r$ it lies below $I^N_j$, so $\lambda_j(y,-\varepsilon)\ge E+\delta$. Let $\mathcal V_-$ be spanned by the first $r$ eigenvectors of $B_N(y)+\varepsilon P$ and $\mathcal V_+$ by the last $N-r$ eigenvectors of $B_N(y)-\varepsilon P$. Then $D+\varepsilon P\le E-\delta$ on $\mathcal V_-$ and $D-\varepsilon P\ge E+\delta$ on $\mathcal V_+$, so $\mathcal V_-\cap\mathcal V_+=0$, and the block space is the direct sum of $\mathcal V_-$ and $\mathcal V_+$. \leavevmode\phantomsection\label{nt:uc}Hence every finitely supported $u$ can be written $u=u_-+u_+$ with finitely supported vectors $u_\mp$ whose block components lie in $\mathcal V_\mp$. \leavevmode\phantomsection\label{nt:X}We have $\ip{(A-E)u_-}{u_-}\le-\delta\norm{u_-}^2$ and $\ip{(A-E)u_+}{u_+}\ge\delta\norm{u_+}^2$. The cross terms cancel in
+\[
+\mathrm{Re}\,\ip{(A-E)u}{u_+-u_-}=\ip{(A-E)u_+}{u_+}-\ip{(A-E)u_-}{u_-}\ge\delta X^2,
+\]
+where $X^2=\norm{u_+}^2+\norm{u_-}^2$. Since $\norm{u_+-u_-}$ and $\norm u$ are at most $\sqrt2X$, it follows that $\norm{(A-E)u}\ge(\delta/2)\norm u$. So $E$ is not in the spectrum of $A$.
+\end{proof}
+
+\section{Variation of the eigenvalues}\label{sec:var}
+
+The identity below is due to Becker, Jitomirskaya and Krasovsky \cite[Lemma 7.6]{BJK26a}; we give the short proof in the present normalisation. \leavevmode\phantomsection\label{nt:kr}Let $k_r=0$ for $r=0$ and for odd $r$, and
+\begin{equation}\label{eq:kr}
+k_{2j}=\frac{(-1)^{j+1}\pi}{2\sin(\pi j\alpha)}\qquad(j\ne0).
+\end{equation}
+Then $k_{-r}=-k_r$. \leavevmode\phantomsection\label{nt:K}Let $K$ be the antisymmetric Toeplitz matrix $K_{i,l}=k_{l-i}$ and $K_N$ its truncation to the indices $0,\dots,N-1$. \leavevmode\phantomsection\label{nt:b0}Let $e_0,\dots,e_{N-1}$ be the standard basis of $\R^N$, let $b_0=b_0(y)$ and $b_N=b_N(y)$ be the two bonds just outside the block, and let $f,g\in\R^N$ have entries $f_i=k_{i+1}$, $g_i=k_{N-i}$.
+
+\begin{lemma}\label{lem:comm}
+\leavevmode\phantomsection\label{nt:F}$\dfrac{d}{dy}B_N(y)=K_NB_N(y)-B_N(y)K_N+F$, where
+\begin{equation}\label{eq:F}
+F=-b_0\bigl(fe_0^{T}+e_0f^{T}\bigr)+b_N\bigl(ge_{N-1}^{T}+e_{N-1}g^{T}\bigr).
+\end{equation}
+\leavevmode\phantomsection\label{nt:tr}Here $T$ in an exponent denotes the transpose.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Hy}Let $H$ be the Jacobi matrix on $\ell^2(\Z)$ with bonds $b_i(y)$. \leavevmode\phantomsection\label{nt:sp}With $s'=l-i$, a direct computation (all sums are finite) gives
+\[
+(KH-HK)_{i,l}=k_{s'-1}(b_{i+s'}-b_{i+1})+k_{s'+1}(b_{i+s'+1}-b_i)
+=4\cos\bigl(\pi(y+\tfrac{2i+s'+1}{2}\alpha)\bigr)(\gamma_{s'-1}+\gamma_{s'+1}),
+\]
+where \leavevmode\phantomsection\label{nt:gamr}$\gamma_r=k_r\sin(\pi r\alpha/2)$. Here $\gamma_r$ is even in $r$, vanishes for $r=0$ and for odd $r$, and $\gamma_{2j}=(-1)^{j+1}\pi/2$ for $j\ge1$. So $\gamma_{s'-1}+\gamma_{s'+1}$ equals $\pi/2$ if $\abs{s'}=1$ and vanishes otherwise, that is, $KH-HK=dH/dy$. For indices $0\le i,l\le N-1$, the product $K_NB_N-B_NK_N$ omits exactly the terms of $KH-HK$ with summation index $-1$ or $N$. These involve the bonds $b_0$ and $b_N$, and collecting them gives $F$.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:psi}Let $\psi_1,\dots,\psi_N$ be an orthonormal basis of real eigenvectors of $B_N(y)+sP$, ordered as the eigenvalues, put $w_j=\psi_j(0)^2+\psi_j(N-1)^2$, and for a set $G$ of indices let $w(G)=\sum_{j\in G}w_j$. Note that $\sum_{j=1}^Nw_j=2$. \leavevmode\phantomsection\label{nt:kap}Put
+\begin{equation}\label{eq:kappa}
+\kappa_N^2=\sum_{r=1}^{N}k_r^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:var}
+If the eigenvalues of $B_N(y)+sP$ are simple, then for every set $G$ of indices
+\[
+\sum_{j\in G}\Bigl|\frac{\partial\lambda_j}{\partial y}\Bigr|\le2\,w(G)^{1/2}\Bigl[(\abs{b_0}+\abs s)^2+(\abs{b_N}+\abs s)^2\Bigr]^{1/2}\kappa_N .
+\]
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Bs}Put $B=B_N(y)+sP$ and write $\psi=\psi_j$. Since $\psi$ is an eigenvector of $B$, $\ip{\psi}{(K_NB-BK_N)\psi}=0$. Hence, by \cref{lem:comm},
+\[
+\frac{\partial\lambda_j}{\partial y}=\ip{\psi}{\bigl(F-s(K_NP-PK_N)\bigr)\psi}.
+\]
+\leavevmode\phantomsection\label{nt:fp}As $K_N$ is antisymmetric, $\ip{\psi}{(K_NP-PK_N)\psi}=-2\ip{P\psi}{K_N\psi}$. With $f'_i=k_i$ and $g'_i=k_{N-1-i}$ this gives
+\[
+\frac{\partial\lambda_j}{\partial y}=2\psi(0)\bigl(-b_0\ip f\psi+s\ip{f'}\psi\bigr)+2\psi(N-1)\bigl(b_N\ip g\psi-s\ip{g'}\psi\bigr).
+\]
+The vectors $f,g,f',g'$ have norm at most $\kappa_N$. \leavevmode\phantomsection\label{nt:vec}Sum the moduli over $j\in G$, apply the Cauchy--Schwarz and Bessel inequalities ($\sum_j\ip v{\psi_j}^2\le\norm v^2$) at each end, and then the Cauchy--Schwarz inequality over the two ends.
+\end{proof}
+
+\begin{lemma}\label{lem:kappa}
+For $l\ge1$ and $N=q_l$ one has $\kappa_N\le1.01/\norm{q_{l-1}\alpha}$. Consequently $\kappa_{q_n}\le\kappa_{q_{n+1}}\le1.01/d$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:e}Since $\abs{\sin(\pi x)}\ge2\norm x$,
+\[
+\kappa_N^2=\sum_{1\le j\le N/2}\frac{\pi^2}{4\sin^2(\pi j\alpha)}\le\frac{\pi^2}{16}\sum_{1\le j\le N/2}\frac1{\norm{j\alpha}^2}.
+\]
+Put $e=\norm{q_{l-1}\alpha}$. For distinct $j,j'\le N/2$ both $\abs{j-j'}$ and $j+j'$ are positive and less than $q_l$. Hence the numbers $\norm{j\alpha}$ are at least $e$ and differ from each other by at least $e$, so $\sum\norm{j\alpha}^{-2}\le\sum_{i\ge1}(ie)^{-2}=\pi^2/(6e^2)$. Therefore $\kappa_N\le\pi^2/(4\sqrt6\,e)\le1.01/e$. The second statement holds because $\kappa_N$ is nondecreasing in $N$.
+\end{proof}
+
+\begin{corollary}\label{cor:short}
+Let $N\in\{q_n,q_{n+1}\}$, $\abs y\le\rho$ and $\abs s\le\varepsilon$. The eigenvalues of $B_N(y)+sP$ are simple, and $\sum_{j\in G}\abs{\partial\lambda_j/\partial y}\le46\,w(G)^{1/2}$.
+\end{corollary}
+
+\begin{proof}
+For $1\le i<q_{n+1}$ we have $\norm{i\alpha}\ge d>\rho$, so all inner bonds are nonzero and the eigenvalues are simple. Moreover $\abs{b_0}\le2\pi d$, $\abs{b_N}\le4\pi d$ and $\abs s\le2\pi d$. Insert these and \cref{lem:kappa} into \cref{lem:var}; the constant is $2\cdot2\pi\sqrt{13}\cdot1.01<46$.
+\end{proof}
+
+In \cref{fig:variation} the variation of the eigenvalues is compared with this bound.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_variation.pdf}
+\caption{Observed in double precision; an illustration of \cref{cor:short}. Here $\alpha=[0;3,2,a,1,1,\dots]$, $n=2$, $N=q_{n+1}=7a+3$ and $a=3,6,12,\dots,96$. Circles: the sum over all eigenvalues of $B_N(y)$ of their total variation over $\abs y\le\rho$, computed on $41$ phases and divided by $2\rho$. Dashed: the bound $46\sqrt2$ of the corollary, for the set of all indices and $s=0$. Dash-dotted: the bound $4\pi N$ which follows from $\norm{dB_N/dy}\le4\pi$ applied to one eigenvalue at a time.}
+\label{fig:variation}
+\end{figure}
+
+\section{Windows and decay}\label{sec:windows}
+\leavevmode\phantomsection\label{nt:hT}%
+Now let $a=a_{n+1}\ge3$ and $1\le m\le a-2$, and put
+\begin{equation}\label{eq:h}
+h=(m+2)d,\qquad T=2\pi h .
+\end{equation}
+\leavevmode\phantomsection\label{nt:W}For $1\le i\le q_n$ define the \emph{window}
+\begin{equation}\label{eq:W}
+W_i=\Bigl[\min_{\abs z\le h}\lambda_i\bigl(B_{q_n}(z)-5TP\bigr),\ \max_{\abs z\le h}\lambda_i\bigl(B_{q_n}(z)+5TP\bigr)\Bigr],
+\end{equation}
+\leavevmode\phantomsection\label{nt:Wu}and let $W=\bigcup_iW_i$. Since $\rho\le h$ and $\varepsilon\le5T$, we have $I^{q_n}_i\subset W_i$.
+
+\begin{corollary}\label{cor:long}
+Let $N=q_n$, $\abs y\le h$ and $\abs s\le10\pi h$. The eigenvalues of $B_N(y)+sP$ are simple, and $\sum_{j\in G}\abs{\partial\lambda_j/\partial y}\le111\,w(G)^{1/2}$.
+\end{corollary}
+
+\begin{proof}
+For $1\le i<q_n$ we have $\norm{i\alpha}\ge d_{n-1}>ad\ge h$. Here $\abs{b_0}\le2\pi h$, $\abs{b_N}\le2\pi(h+d)\le\frac83\pi h$ and, by \cref{lem:kappa}, $\kappa_N\le1.01/d_{n-1}\le1.01/(ad)$. So the bound of \cref{lem:var} is at most
+\[
+2\pi h\sqrt{12^2+(38/3)^2}\,\frac{1.01}{ad}\,w(G)^{1/2}\le111\,\frac{m+2}{a}\,w(G)^{1/2}\le111\,w(G)^{1/2}.\qedhere
+\]
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:Gam}For numbers $Y,S>0$ we shall integrate the eigenvalues along the path $\Gamma=\Gamma(Y,S)$ in the $(y,s)$ plane made of the two segments $\{\abs y\le Y,\ s=\pm S\}$ and the segment $\{y=0,\ \abs s\le S\}$. It is connected, so $\lambda_j(\Gamma)$ is an interval, and by monotonicity in $s$ it contains $[\min_{\abs y\le Y}\lambda_j(y,-S),\max_{\abs y\le Y}\lambda_j(y,S)]$. Where the eigenvalues are simple, $\partial\lambda_j/\partial s=\ip{\psi_j}{P\psi_j}=w_j\ge0$.
+
+\begin{lemma}\label{lem:Wlen}
+$\sum_{i=1}^{q_n}\abs{W_i}\le800(m+2)d$.
+\end{lemma}
+
+\begin{proof}
+Take $Y=h$, $S=5T=10\pi h$ and all indices, so that $w(G)=2$. By \cref{cor:long} the two segments in $y$ contribute at most $2\cdot2h\cdot111\sqrt2\le630h$, and the segment in $s$ at most $2S\cdot2=40\pi h\le126h$.
+\end{proof}
+
+\begin{lemma}\label{lem:short}
+For $N=q_n$ and for $N=q_{n+1}$, for every value of $a_{n+1}$, $\sum_{j=1}^N\abs{I^N_j}\le300d$.
+\end{lemma}
+
+\begin{proof}
+Use $\Gamma(\rho,\varepsilon)$ and \cref{cor:short}: the sum is at most $2\cdot2\rho\cdot46\sqrt2+2\varepsilon\cdot2\le286d$.
+\end{proof}
+
+The windows are much longer than the bands which lie in them, but there are only $q_n$ of them. \Cref{fig:bands} shows an example; its \emph{bands} are the intervals which make up the spectrum of a periodic operator.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_bands.pdf}
+\caption{Observed in double precision for a rational frequency; not used in any proof. Lengths of the $1403$ bands of the periodic operator with frequency $401/1403=[0;3,2,200]$, taken over all phases, against the centres of the bands. Grey: the union of the windows \eqref{eq:W} with $n=2$, $q_n=7$, $m=1$ and $d=1/1403$. Below the dotted line at $10^{-13}$ the computed lengths are of the size of the rounding error; every band longer than that has its centre in a window. The computed total length outside the windows is below $10^{-11}$; the number $300\cdot15^{-1/2}d$ is about $0.055$.}
+\label{fig:bands}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_blocks.pdf}
+\caption{The sub-blocks in the proof of \cref{lem:decay}; schematic and not to scale. The sub-blocks $Q_1,\dots,Q_m$ are counted from the left end of a long block and $Q'_1,\dots,Q'_m$ from its right end. The bonds which join consecutive sub-blocks have modulus at most $T$, at both ends.}
+\label{fig:blocks}
+\end{figure}
+
+\begin{lemma}\label{lem:decay}
+Let $N=q_{n+1}$, $\abs y\le\rho$, $\abs s\le\varepsilon$, and let $(B_N(y)+sP)\psi=E\psi$ with $E\notin W$. Then
+\[
+\abs{\psi(0)}^2\le15^{-m}\abs{\psi(mq_n)}^2,\qquad\abs{\psi(N-1)}^2\le15^{-m}\abs{\psi(N-1-mq_n)}^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:sub}Consider the $m$ consecutive sub-blocks $Q_k=[(k-1)q_n,\,kq_n-1]$, $1\le k\le m$. Since $m\le a-2$, we have $mq_n\le N-1$. As in \cref{sec:blocks}, the inner bonds of $Q_k$ are, up to a change of signs of the basis, those of $B_{q_n}(z_k)$, where $z_k=y+(k-1)\theta_n$ satisfies $\abs{z_k}\le md\le h$. The bonds $b_{kq_n}$, $1\le k\le m$, which join consecutive sub-blocks, have phase $y+k\theta_n$ modulo $1$, hence modulus at most $2\pi(m+1)d\le T$.
+
+\leavevmode\phantomsection\label{nt:Ck}Let $C_k$ be the restriction of $B_N(y)+sP$ to $Q_k$: it is $B_{q_n}(z_k)$, plus $s$ at the first site if $k=1$. \leavevmode\phantomsection\label{nt:Pq}Let now $P$ denote the projection onto the two end sites of $Q_k$. Since $\abs s\le T$, for $\abs v\le4T$ we have $B_{q_n}(z_k)-5TP\le C_k+vP\le B_{q_n}(z_k)+5TP$. By the min-max principle every eigenvalue of $C_k+vP$ lies in $W$, so $E$ is not one of them. \leavevmode\phantomsection\label{nt:uk}Hence $C_k-E$ is invertible, and the matrix $R_k=P(C_k-E)^{-1}P$, acting on the range of $P$, has no eigenvalue $\nu\ne0$ with $\abs{1/\nu}\le4T$: indeed $R_k\eta=\nu\eta$ with $\eta\ne0$ and $\nu\ne0$ gives $u=(C_k-E)^{-1}\eta\ne0$ with $(C_k-\nu^{-1}P-E)u=0$. As $R_k$ is symmetric, $\norm{R_k}\le1/(4T)$.
+
+The equation for $\psi$ restricted to $Q_k$ says that $(C_k-E)\psi|_{Q_k}$ equals minus the sum of the left bond times the value of $\psi$ at the left neighbour, placed at the first site, and of the right bond times the value at the right neighbour, placed at the last site. \leavevmode\phantomsection\label{nt:xk}Let $x_k$ be the sum of $\abs\psi^2$ over the two ends of $Q_k$ for $1\le k\le m$, let $x_0=0$ and $x_{m+1}=\abs{\psi(mq_n)}^2$. Applying $R_k$ gives $x_k\le(x_{k-1}+x_{k+1})/16$. By induction $x_k\le x_{k+1}/15$: if $x_{k-1}\le x_k/15$, then $(1-1/240)x_k\le x_{k+1}/16$. Hence $\abs{\psi(0)}^2\le x_1\le15^{-m}x_{m+1}$.
+
+\leavevmode\phantomsection\label{nt:subr}For the right end use the sub-blocks $Q'_k=[N-kq_n,\,N-(k-1)q_n-1]$, $1\le k\le m$; see \cref{fig:blocks}. Their phases are $y+\theta_{n+1}-k\theta_n$ modulo $1$, of modulus at most $\rho+d_{n+1}+kd\le h$, and the joining bonds $b_{N-kq_n}$ have the same phases, so their moduli are at most $T$. The argument is then the same.
+\end{proof}
+
+\Cref{fig:decay} shows this decay for one eigenvector.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_decay.pdf}
+\caption{Observed in double precision; an illustration of \cref{lem:decay}. An eigenvector of $B_N(0)$ for $\alpha=[0;3,2,70,1,1,1,\dots]$, $n=2$, $q_n=7$, $N=q_{n+1}=493$, with eigenvalue $E\approx2.59169$ outside the windows for $m=2$. The dashed lines are at $j=mq_n$ and $j=N-1-mq_n$. The crosses mark the upper bounds of the lemma for $\abs{\psi(0)}^2$ and $\abs{\psi(N-1)}^2$, computed from the values at the dashed lines. The observed ratios are about $10^{-6}$ and $10^{-5.4}$, against the bound $15^{-2}$. Small entries were computed by running the three-term recursion inwards from both ends.}
+\label{fig:decay}
+\end{figure}
+
+\begin{lemma}\label{lem:outside}
+$\sum_{j=1}^{q_{n+1}}\abs{I^{q_{n+1}}_j\setminus W}\le300\cdot15^{-m/2}d$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:path}For a continuously differentiable path $\gamma\colon[0,1]\to\R$ the measure of $\gamma([0,1])\setminus W$ is at most the integral of $\abs{\gamma'}$ over $\{t:\gamma(t)\notin W\}$. Apply this to $\lambda_j$ on the three segments of $\Gamma(\rho,\varepsilon)$. At each point of $\Gamma$ let $G$ be the set of $j$ with $\lambda_j\notin W$. By \cref{lem:decay}, and since the $\psi_j$ form an orthonormal basis,
+\[
+w(G)\le15^{-m}\sum_{j}\bigl(\psi_j(mq_n)^2+\psi_j(N-1-mq_n)^2\bigr)\le2\cdot15^{-m}.
+\]
+By \cref{cor:short} the two segments in $y$ contribute at most $2\cdot2\rho\cdot46\,(2\cdot15^{-m})^{1/2}$, and the segment in $s$ at most $2\varepsilon\cdot2\cdot15^{-m}$. The sum is at most $286\cdot15^{-m/2}d$.
+\end{proof}
+
+\section{Proofs of the proposition and the theorem}\label{sec:proofs}
+
+\begin{proof}[Proof of \cref{prop:cover}]
+\leavevmode\phantomsection\label{nt:Ulong}Let $\mathcal L=\bigcup_jI^{q_{n+1}}_j$. By \cref{lem:cover} and $I^{q_n}_i\subset W_i$, the spectrum lies in $W\cup(\mathcal L\setminus W)$. The set $W$ is a union of at most $q_n$ intervals, of total length at most $800(m+2)d$ by \cref{lem:Wlen}. The set $\mathcal L$ has at most $q_{n+1}$ components, so removing at most $q_n$ closed intervals leaves at most $q_{n+1}+q_n$ intervals, whose total length is at most $300\cdot15^{-m/2}d$ by \cref{lem:outside}. Take closures.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:t}For $0<t\le1$ Hölder's inequality and \cref{prop:cover} give, for the intervals $J$ of the cover,
+\begin{equation}\label{eq:holder}
+\sum\abs J^t\le q_n^{1-t}\bigl(800(m+2)d\bigr)^t+(q_{n+1}+q_n)^{1-t}\bigl(300\cdot15^{-m/2}d\bigr)^t ,
+\end{equation}
+where $d<1/q_{n+1}$. All these intervals have length at most $800(m+2)d$.
+
+\begin{proof}[Proof of \cref{thm:main}\textup{(b)}]
+Choose $n\to\infty$ with $a=a_{n+1}\to\infty$, and put $t=1/2$ and $m=\lceil\log a\rceil$, which is at most $a-2$ for $a\ge4$. Since $q_nd<q_n/q_{n+1}\le1/a$ and $q_{n+1}d<1$, the right side of \eqref{eq:holder} is at most
+\[
+\sqrt{800(m+2)/a}+\sqrt{600}\cdot15^{-m/4},
+\]
+which tends to $0$; see \cref{fig:tradeoff}. The largest length $800(m+2)d$ also tends to $0$. Hence $\HM^{1/2}(\Sigma_\alpha)=0$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_tradeoff.pdf}
+\caption{The expression $\sqrt{800(m+2)/a}+\sqrt{600}\cdot15^{-m/4}$ from the proof of part (b) as a function of $m$, for three values of $a$. The markers show $m=\lceil\log a\rceil$, the choice made in the proof. The first term grows like $\sqrt m$ and the second decreases geometrically. Because the constants are far from optimal, $a$ has to be large before the values are small.}
+\label{fig:tradeoff}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:main}\textup{(a)}]
+\leavevmode\phantomsection\label{nt:tau}Put $\tau=\mu(\alpha)-1=\limsup\log q_{n+1}/\log q_n\ge1$. If $\tau=1$, the claim is $\dimh\Sigma_\alpha\le1/2$, which is \cite[Theorem 1.1]{BJK26a}; it also follows from \cref{lem:cover,lem:short}, which cover $\Sigma_\alpha$, for every large $n$, by at most $2q_{n+1}$ intervals of total length at most $600d_n<600/q_{n+1}$, so that $\sum\abs J^{1/2}\le\sqrt{1200}$.
+
+\leavevmode\phantomsection\label{nt:sig}Let $\tau>1$, take $1<\sigma<\tau$ and $n$ in a subsequence with $q_{n+1}\ge q_n^\sigma$. Then $a_{n+1}\ge q_{n+1}/q_n-1\ge q_{n+1}^{1-1/\sigma}-1$. Fix $t\in(1/(1+\sigma),1/2]$ and put $m=\lceil(\log q_{n+1})/t\rceil$, which is at most $a_{n+1}-2$ for large $n$. The first term in \eqref{eq:holder} is at most $q_{n+1}^{(1-t)/\sigma-t}\bigl(800(m+2)\bigr)^t$, which tends to $0$ because $(1-t)/\sigma-t<0$ and $m=O(\log q_{n+1})$. In the second term $15^{-mt/2}\le q_{n+1}^{-(\log15)/2}$, so this term is $O\bigl(q_{n+1}^{1-2t-(\log15)/2}\bigr)$, which tends to $0$ because $(\log15)/2>1$. The largest length tends to $0$ as well. Hence $\HM^t(\Sigma_\alpha)=0$ and $\dimh\Sigma_\alpha\le t$. Letting $t\to1/(1+\sigma)$ and then $\sigma\to\tau$ gives $\dimh\Sigma_\alpha\le1/(1+\tau)$. When $\tau=\infty$ this reads $\dimh\Sigma_\alpha=0$.
+\end{proof}
+
+\Cref{fig:sums} compares, for rational frequencies, a family with one growing partial quotient with a family whose partial quotients are all equal to $1$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_sums.pdf}
+\caption{Observed in double precision for rational frequencies; not used in any proof. The sum of the square roots of the band lengths of the periodic operator with frequency $p/q$, over all phases. Circles: $p/q=[0;3,2,a]=(2a+1)/(7a+3)$ with $a=2,4,8,\dots,256$; the sum falls from about $2.9$ to about $0.6$. Squares: ratios of consecutive Fibonacci numbers with $13\le q\le1597$; the sum stays between $2.9$ and $3.0$.}
+\label{fig:sums}
+\end{figure}
+
+\section*{Open problems}
+\begin{enumerate}
+\item J.~Bellissard conjectured that $\dimh\Sigma_\alpha$ takes one value for Lebesgue almost every $\alpha$, and a conjecture often attributed to Thouless gives the value $1/2$; see \cite{LS16,JK19}. \Cref{cor:ae} does not decide this. For an exponent $t<1/2$ the first term of \eqref{eq:holder} is small only if $a_{n+1}$ is at least a power of $q_n$, and for almost every $\alpha$ this happens for finitely many $n$ only \cite[Chapter III]{Khi64}.
+\item Is $\HM^{1/2}(\Sigma_\alpha)=0$ for every $\alpha$ with bounded partial quotients, for instance for the golden mean? For some such $\alpha$ it is: \cite[Proposition 5.4(1)]{HLQZ25}, with $a_n=L$ for all $n>\hat m$ and $L$ large, gives $\dimh\Sigma_\alpha<1/2$. It does not cover the golden mean. Wilkinson and Austin \cite{WA94} found numerically a box dimension below $1/2$ there. The argument of this paper needs long blocks made of many nearly identical short ones, that is, large partial quotients.
+\item Is the bound $1/\mu(\alpha)$ attained for some $\alpha$ with $2<\mu(\alpha)<\infty$? We know of no lower bound in terms of $\mu(\alpha)$; the frequencies of positive dimension in \cite{HLQZ19,HLQZ25} and the bound of \cite{QW26} are of a different nature. The argument gives no lower bound: it covers the spectrum using two consecutive scales, and nothing in it shows that a smaller cover, built from more scales, does not exist.
+\item Avila, Last, Shamis and Zhou \cite{ALSZ24} treat general gauge functions when $\beta(\alpha)>0$. For which gauge functions does the Hausdorff measure of $\Sigma_\alpha$ vanish when $\mu(\alpha)=\infty$ and $\beta(\alpha)=0$? \Cref{prop:cover} covers the windows by $q_n$ intervals of total length of order $md_n$ and says nothing finer about the spectrum inside them. The windows are not spectra of periodic operators, so the argument cannot simply be repeated at the previous scale.
+\item Becker, Jitomirskaya and Krasovsky \cite{BJK26b} bound the dimension for the extended Harper model in its zero-measure regime. Does the Hausdorff dimension there admit a bound which improves as $\mu(\alpha)$ grows? \Cref{lem:comm}, on which the estimates at both scales rest, is an identity for the off-diagonal entries $2\sin\pi(x+k\alpha)$ and does not carry over as stated to the other parameters of that model.
+\end{enumerate}
+
+\section*{Code and data availability}
+The code which produces the figures is the script \texttt{figs.py}, available with the source of this paper at \url{https://github.com/yspennstate/critical-almost-mathieu-spectrum-dimension}. No data are used. The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/} and the Math Brain method at \url{https://github.com/yspennstate/math-brain-public}; the methods of the project are described in \cite{MathBrainRepo,MathBrainPaper,BrainFramework}.
+
+\section*{Acknowledgments}
+The singular Jacobi representation of \cref{lem:rep} is due to S.~Jitomirskaya and I.~Krasovsky \cite{JK19}. The commutator identity of \cref{lem:comm}, and the method of cutting the chain at its small bonds and controlling the eigenvalues of the blocks through that identity, are due to S.~Becker, S.~Jitomirskaya and I.~Krasovsky \cite{BJK26a}.
+The research used Math Brain \cite{MathBrainRepo,MathBrainPaper} and the Brain framework \cite{BrainFramework}.
+
+\section*{Funding}
+\enlargethispage{2\baselineskip}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+AI agents based on Claude (Anthropic), working under the direction of the author, developed the proofs, checked them, searched the literature, wrote the script for the figures and prepared the manuscript. The bound $1/2$ (Jitomirskaya and Krasovsky \cite{JK19}), the finiteness of the $1/2$-measure for every irrational frequency (Becker, Jitomirskaya and Krasovsky \cite{BJK26b}), the Jacobi representation \cite{JK19} and the commutator identity \cite{BJK26a} were known. Zero dimension when $\beta(\alpha)>0$ is due to Avila, Last, Shamis and Zhou \cite{ALSZ24}. Further earlier results, of Last and of Helffer, Liu, Qu and Zhou, are described in \cref{sec:intro}. What is added here is the comparison of the two block lengths in \cref{sec:windows} and the statements it yields: \cref{prop:cover}, \cref{thm:main} and \cref{cor:ae}. No proof assistant was used. The author takes full responsibility for every mathematical claim, every citation and any remaining error.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[AK06]{AK06} A.~Avila and R.~Krikorian, \emph{Reducibility or nonuniform hyperbolicity for quasiperiodic Schr\"odinger cocycles}, Ann.\ of Math.\ 164 (2006), 911--940. \url{https://arxiv.org/abs/math/0306382}.
+\bibitem[ALSZ24]{ALSZ24} A.~Avila, Y.~Last, M.~Shamis and Q.~Zhou, \emph{On the abominable properties of the almost Mathieu operator with well-approximated frequencies}, Duke Math.\ J.\ 173 (2024), 603--672. \url{https://arxiv.org/abs/2110.07974}.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[BHJ19]{BHJ19} S.~Becker, R.~Han and S.~Jitomirskaya, \emph{Cantor spectrum of graphene in magnetic fields}, Invent.\ Math.\ 218 (2019), 979--1041. \url{https://arxiv.org/abs/1803.00988}.
+\bibitem[BJK26a]{BJK26a} S.~Becker, S.~Jitomirskaya and I.~Krasovsky, \emph{Critical almost Mathieu operator: hidden singularity, gap continuity, and the Hausdorff dimension of the spectrum}, preprint, revised version of \cite{JK19} (2026), \url{https://arxiv.org/abs/1909.04429v2}.
+\bibitem[BJK26b]{BJK26b} S.~Becker, S.~Jitomirskaya and I.~Krasovsky, \emph{Hidden singularity and fractal dimensions for extended Harper operators}, preprint (2026), \url{https://arxiv.org/abs/2610.35822}.
+\bibitem[Dav96]{Dav96} K.~R.~Davidson, \emph{$C^*$-algebras by example}, Fields Institute Monographs 6, American Mathematical Society, 1996.
+\bibitem[HLQZ19]{HLQZ19} B.~Helffer, Q.~Liu, Y.~Qu and Q.~Zhou, \emph{Positive Hausdorff dimensional spectrum for the critical almost Mathieu operator}, Comm.\ Math.\ Phys.\ 368 (2019), 369--382.
+\bibitem[HLQZ25]{HLQZ25} B.~Helffer, Q.~Liu, Y.~Qu and Q.~Zhou, \emph{Cantor spectrum for multidimensional quasi-periodic Schr\"odinger operators}, preprint (2025), \url{https://arxiv.org/abs/2506.03577}.
+\bibitem[JK19]{JK19} S.~Jitomirskaya and I.~Krasovsky, \emph{Critical almost Mathieu operator: hidden singularity, gap continuity, and the Hausdorff dimension of the spectrum}, preprint (2019), \url{https://arxiv.org/abs/1909.04429v1}.
+\bibitem[JZ22]{JZ22} S.~Jitomirskaya and S.~Zhang, \emph{Quantitative continuity of singular continuous spectral measures and arithmetic criteria for quasiperiodic Schr\"odinger operators}, J.\ Eur.\ Math.\ Soc.\ 24 (2022), 1723--1767. \url{https://arxiv.org/abs/1510.07086}.
+\bibitem[Kac47]{Kac47} M.~Kac, \emph{On the notion of recurrence in discrete stochastic processes}, Bull.\ Amer.\ Math.\ Soc.\ 53 (1947), 1002--1010.
+\bibitem[Khi64]{Khi64} A.~Ya.~Khinchin, \emph{Continued fractions}, University of Chicago Press, 1964.
+\bibitem[Las94]{Las94} Y.~Last, \emph{Zero measure spectrum for the almost Mathieu operator}, Comm.\ Math.\ Phys.\ 164 (1994), 421--432.
+\bibitem[LS16]{LS16} Y.~Last and M.~Shamis, \emph{Zero Hausdorff dimension spectrum for the almost Mathieu operator}, Comm.\ Math.\ Phys.\ 348 (2016), 729--750. \url{https://arxiv.org/abs/1510.07651}.
+\bibitem[LY26]{LY26} J.~Li and J.~You, \emph{The diffusion exponent of the critical almost Mathieu operator}, preprint (2026), \url{https://arxiv.org/abs/2612.27780}.
+\bibitem[MB]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MBP]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem[QW26]{QW26} Y.~Qu and P.~Wang, \emph{Almost sure lower bound for the Hausdorff dimension of the spectrum of critical AMO}, preprint (2026), \url{https://arxiv.org/abs/2611.33930}.
+\bibitem[WA94]{WA94} M.~Wilkinson and E.~J.~Austin, \emph{Spectral dimension and dynamics for Harper's equation}, Phys.\ Rev.\ B 50 (1994), 1420--1429.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\addcontentsline{toc}{section}{Table of notation}
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\hline
+Symbol & Meaning & Section & Definition\\
+\hline
+\endfirsthead
+\hline
+Symbol & Meaning & Section & Definition\\
+\hline
+\endhead
+\hline
+\multicolumn{4}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+$\alpha$ & Irrational frequency & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$\theta$ & Phase of the almost Mathieu operator & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$H_{\alpha,\theta}$ & Critical almost Mathieu operator & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:amo]{(\ref*{eq:amo})}, \hyperref[eq:amo]{p.~\pageref*{eq:amo}}\\
+$\Sigma_\alpha$ & Spectrum of $H_{\alpha,\theta}$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:Sigma]{p.~\pageref*{nt:Sigma}}\\
+$\R$, $\Z$, $\ell^2$ & Real numbers, integers, square summable sequences & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$u$, $u_k$ & A sequence on which $H_{\alpha,\theta}$ acts & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:amo]{(\ref*{eq:amo})}, \hyperref[eq:amo]{p.~\pageref*{eq:amo}}\\
+$\dimh$, $\HM^t$ & Hausdorff dimension and measure & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:haus]{p.~\pageref*{nt:haus}}\\
+$\norm x$ & Distance to the nearest integer (for vectors and matrices, the Euclidean and operator norms) & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:haus]{p.~\pageref*{nt:haus}}\\
+$a_n$ & Partial quotients of $\alpha$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:an]{p.~\pageref*{nt:an}}\\
+$p_n/q_n$ & Convergents of $\alpha$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:an]{p.~\pageref*{nt:an}}\\
+$d_n$ & Distance $\norm{q_n\alpha}$ to the nearest integer & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:an]{p.~\pageref*{nt:an}}\\
+$\mu(\alpha)$ & Irrationality exponent & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:mu]{(\ref*{eq:mu})}, \hyperref[eq:mu]{p.~\pageref*{eq:mu}}\\
+$n$ & Index of the convergent which fixes the scale & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:ad]{p.~\pageref*{nt:ad}}\\
+$a$, $d$ & Short names for $a_{n+1}$ and $d_n$ at the fixed index & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:ad]{p.~\pageref*{nt:ad}}\\
+$m$ & Number of sub-blocks used for decay, $1\le m\le a-2$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:ad]{p.~\pageref*{nt:ad}}\\
+$\beta(\alpha)$ & Exponent $\limsup\log q_{n+1}/q_n$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:beta]{(\ref*{eq:beta})}, \hyperref[eq:beta]{p.~\pageref*{eq:beta}}\\
+$C$, $p/q$ & Constant and rationals in the quoted condition of Last & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:Last]{p.~\pageref*{nt:Last}}\\
+$s$, $t$ (gauge) & Argument and exponent of the gauge functions $\abs{\log s}^{-t}$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:gauge]{p.~\pageref*{nt:gauge}}\\
+$\hat m$, $\hat M$, $L$, $\epsilon$ & Parameters in the quoted result of \cite{HLQZ25} & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:gauge]{p.~\pageref*{nt:gauge}}\\
+$c$ & Absolute constant in the quoted theorem of Qu and Wang & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:qw]{p.~\pageref*{nt:qw}}\\
+$\theta_n$ & Signed error $q_n\alpha-p_n$ & \hyperref[sec:prelim]{\S\ref*{sec:prelim}} & \hyperref[nt:thn]{p.~\pageref*{nt:thn}}\\
+$J$ & A half-open arc of length $d_n+d_{n+1}$ & \hyperref[sec:prelim]{\S\ref*{sec:prelim}} & \mbox{\hyperref[lem:return]{Lemma~\ref*{lem:return}}}\\
+$\varphi$ & The function on $J$ which bounds the return time & \hyperref[sec:prelim]{\S\ref*{sec:prelim}} & \hyperref[nt:phi]{p.~\pageref*{nt:phi}}\\
+$b_k(x)$, $b_k$ & $2\sin\pi(x+k\alpha)$, and its value at $x=0$ & \hyperref[sec:prelim]{\S\ref*{sec:prelim}} & \hyperref[nt:bk]{p.~\pageref*{nt:bk}}\\
+$H_x$ & Jacobi operator with bonds $b_k(x)$ & \hyperref[sec:prelim]{\S\ref*{sec:prelim}} & \hyperref[eq:Hx]{(\ref*{eq:Hx})}, \hyperref[eq:Hx]{p.~\pageref*{eq:Hx}}\\
+$A$ & Half-line matrix with bonds $b_k$ & \hyperref[sec:prelim]{\S\ref*{sec:prelim}} & \hyperref[nt:A]{p.~\pageref*{nt:A}}\\
+$\omega_k$, $U$, $V$, $U'$, $V'$ & Unitaries in the representation & \hyperref[sec:prelim]{\S\ref*{sec:prelim}} & \hyperref[nt:UV]{p.~\pageref*{nt:UV}}\\
+$\rho$, $I$, $\varepsilon$ & Half-length $\frac12(d_n+d_{n+1})$, arc $[-\rho,\rho)$, bound $2\pi d$ for cut bonds (from \cref{sec:blocks} on) & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:arc]{p.~\pageref*{nt:arc}}\\
+$N$ & Length of a block, $q_n$ or $q_{n+1}$ & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:N]{p.~\pageref*{nt:N}}\\
+$y$, $M$, $k_0$ & Phase of a block, the integer with $k_0\alpha=y+M$, and the first site of the block & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:y]{p.~\pageref*{nt:y}}\\
+$B_N(y)$, $b_i(y)$ & Block matrix and its bonds & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[eq:BN]{(\ref*{eq:BN})}, \hyperref[eq:BN]{p.~\pageref*{eq:BN}}\\
+$P$ & Projection onto the end sites & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:P]{p.~\pageref*{nt:P}}\\
+$P$ (all blocks) & Projection onto the end sites of all blocks, in the proof of the covering lemma & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:Pall]{p.~\pageref*{nt:Pall}}\\
+$s$ & Size of the perturbation of the end sites & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:P]{p.~\pageref*{nt:P}}\\
+$\lambda_j(y,s)$ & Eigenvalues of $B_N(y)+sP$ & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:P]{p.~\pageref*{nt:P}}\\
+$I^N_j$ & Intervals covering the spectrum & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:IjN]{p.~\pageref*{nt:IjN}}\\
+$D$, $R$ & Block part of $A$ and the bonds which were cut & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:Pall]{p.~\pageref*{nt:Pall}}\\
+$E$, $\delta$, $r$, $\mathcal V_-$, $\mathcal V_+$ & An energy, its distance to the intervals, the number of eigenvalues below it and the two subspaces of the splitting & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:E]{p.~\pageref*{nt:E}}\\
+$X$ & Size of the two parts, $X^2=\norm{u_+}^2+\norm{u_-}^2$ & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:X]{p.~\pageref*{nt:X}}\\
+$u$, $u_-$, $u_+$ (covering) & A finitely supported vector and its two parts & \hyperref[sec:blocks]{\S\ref*{sec:blocks}} & \hyperref[nt:uc]{p.~\pageref*{nt:uc}}\\
+$k_r$ & Coefficients of the commutator matrix & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:kr]{p.~\pageref*{nt:kr}}\\
+$K$, $K_N$ & Toeplitz matrix $(k_{l-i})$ and its truncation & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:K]{p.~\pageref*{nt:K}}\\
+$H$ & Jacobi matrix on $\Z$ with bonds $b_i(y)$, in the proof of the identity & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:Hy]{p.~\pageref*{nt:Hy}}\\
+$s'$ & $l-i$, in the same proof & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:sp]{p.~\pageref*{nt:sp}}\\
+$e_0,\dots,e_{N-1}$ & Standard basis vectors of $\R^N$ & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:b0]{p.~\pageref*{nt:b0}}\\
+$b_0$, $b_N$ & Bonds just outside a block & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:b0]{p.~\pageref*{nt:b0}}\\
+$f$, $g$ & Columns of $k_r$ at the two ends & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:b0]{p.~\pageref*{nt:b0}}\\
+$f'$, $g'$ & Shifted columns, $f'_i=k_i$ and $g'_i=k_{N-1-i}$ & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:fp]{p.~\pageref*{nt:fp}}\\
+$F$ & Boundary term in the identity & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:F]{p.~\pageref*{nt:F}}\\
+${}^{T}$ (exponent) & Transpose & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:tr]{p.~\pageref*{nt:tr}}\\
+$\gamma_r$ & The product $k_r\sin(\pi r\alpha/2)$ & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:gamr]{p.~\pageref*{nt:gamr}}\\
+$\psi_1,\dots,\psi_N$, $\psi_j$ & Orthonormal eigenvectors of the perturbed block & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}}\\
+$B$, $\psi$ & Short names for $B_N(y)+sP$ and $\psi_j$ in the proof of the variation lemma & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:Bs]{p.~\pageref*{nt:Bs}}\\
+$v$ (Bessel) & An arbitrary vector in Bessel's inequality & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:vec]{p.~\pageref*{nt:vec}}\\
+$G$, $w_j$, $w(G)$ & A set of indices, weight of $\psi_j$ at the two ends, and its sum over $G$ & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}}\\
+$\kappa_N$ & Norm $(\sum_{r\le N}k_r^2)^{1/2}$ of the coefficients & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:kap]{p.~\pageref*{nt:kap}}\\
+$e$ & Distance $\norm{q_{l-1}\alpha}$ to the nearest integer & \hyperref[sec:var]{\S\ref*{sec:var}} & \hyperref[nt:e]{p.~\pageref*{nt:e}}\\
+$h$, $T$ & Phase half-width $(m+2)d$ and bond bound $2\pi h$ & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:hT]{p.~\pageref*{nt:hT}}\\
+$W_i$ & Window number $i$ & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\
+$W$ & Union of the windows & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:Wu]{p.~\pageref*{nt:Wu}}\\
+$z$ & Phase variable in the definition of the windows & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\
+$Y$, $S$ & Half-width in $y$ and height in $s$ of the path & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:Gam]{p.~\pageref*{nt:Gam}}\\
+$\Gamma(Y,S)$ & Path of integration in $(y,s)$ & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:Gam]{p.~\pageref*{nt:Gam}}\\
+$Q_k$, $z_k$ & Sub-block and its phase & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:sub]{p.~\pageref*{nt:sub}}\\
+$C_k$ & Matrix on the sub-block & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:Ck]{p.~\pageref*{nt:Ck}}\\
+$R_k$ & Compressed resolvent $P(C_k-E)^{-1}P$ of the sub-block & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:uk]{p.~\pageref*{nt:uk}}\\
+$P$ (sub-blocks) & Projection onto the two end sites of $Q_k$ & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:Pq]{p.~\pageref*{nt:Pq}}\\
+$u$ (decay) & $(C_k-E)^{-1}\eta$, in the proof of the decay lemma & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:uk]{p.~\pageref*{nt:uk}}\\
+$Q'_k$ & Sub-blocks counted from the right end & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:subr]{p.~\pageref*{nt:subr}}\\
+$v$ & A number with $\abs v\le4T$ & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:Pq]{p.~\pageref*{nt:Pq}}\\
+$\nu$, $\eta$ & An eigenvalue and an eigenvector of $R_k$ & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:uk]{p.~\pageref*{nt:uk}}\\
+$x_k$, $x_0$, $x_{m+1}$ & Mass of $\psi$ at the ends of $Q_k$, and the two values which close the recursion & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:xk]{p.~\pageref*{nt:xk}}\\
+$\gamma$, $t$ (path) & A continuously differentiable path in $\R$ and its parameter & \hyperref[sec:windows]{\S\ref*{sec:windows}} & \hyperref[nt:path]{p.~\pageref*{nt:path}}\\
+$\mathcal L$ & Union of the intervals $I^{q_{n+1}}_j$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[nt:Ulong]{p.~\pageref*{nt:Ulong}}\\
+$t$, $J$ (covers) & Exponent, and an interval of the cover & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[nt:t]{p.~\pageref*{nt:t}}\\
+$\tau$ & Exponent $\mu(\alpha)-1$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[nt:tau]{p.~\pageref*{nt:tau}}\\
+$\sigma$ & A number between $1$ and $\tau$ & \hyperref[sec:proofs]{\S\ref*{sec:proofs}} & \hyperref[nt:sig]{p.~\pageref*{nt:sig}}\\
+\end{longtable}}
+
+\end{document}
