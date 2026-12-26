@@ -8,4 +8,4 @@ Let Σ_α be the spectrum of the critical almost Mathieu operator with irrationa
 
 Paper: [critical-almost-mathieu-spectrum-dimension.pdf](critical-almost-mathieu-spectrum-dimension.pdf)
 
-DOI: [10.5281/zenodo.25621886](https://doi.org/10.5281/zenodo.25621886)
+DOI: [10.5281/zenodo.25653850](https://doi.org/10.5281/zenodo.25653850) (latest version)
